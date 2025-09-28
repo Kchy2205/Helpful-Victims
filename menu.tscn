@@ -1,0 +1,60 @@
+[gd_scene load_steps=5 format=3 uid="uid://bxe3vh7ybmlnh"]
+
+[ext_resource type="Script" uid="uid://dd6flhsxw38k" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="Script" uid="uid://i7q2i0gl0ps4" path="res://start.gd" id="2_mae5d"]
+[ext_resource type="Texture2D" uid="uid://bf4qaysb74850" path="res://2e932c81e9b2897fa91f2f0792da99c5.png" id="3_mae5d"]
+
+[sub_resource type="FontFile" id="FontFile_ouk20"]
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+cache/0/100/0/ascent = 0.0
+cache/0/100/0/descent = 0.0
+cache/0/100/0/underline_position = 0.0
+cache/0/100/0/underline_thickness = 0.0
+cache/0/100/0/scale = 1.0
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchor_right = 0.75000006
+anchor_bottom = 0.762
+offset_right = 639.9999
+offset_bottom = 304.63995
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ouk20")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 30.0
+offset_right = 1903.0
+offset_bottom = 346.0
+grow_vertical = 2
+
+[node name="Start" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16584739, 0.8979546, 2.695322e-06, 1)
+theme_override_fonts/font = SubResource("FontFile_ouk20")
+theme_override_font_sizes/font_size = 100
+text = "Start"
+script = ExtResource("2_mae5d")
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8564939, 3.657937e-06, 8.663535e-07, 1)
+theme_override_font_sizes/font_size = 100
+text = "Quit"
+
+[node name="2e932c81e9b2897Fa91f2f0792Da99c5" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(947.00006, 332.00003)
+scale = Vector2(3.8770502, 3.8770492)
+texture = ExtResource("3_mae5d")
+
+[connection signal="pressed" from="VBoxContainer/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

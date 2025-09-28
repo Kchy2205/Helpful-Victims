@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://blbyclgg7odrh"]
+
+[ext_resource type="Script" uid="uid://b2uvvwiscnssx" path="res://player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://drfrwn81e5h5" path="res://playerHappy.png" id="2_i3pqv"]
+[ext_resource type="AudioStream" uid="uid://db53qsoviu61e" path="res://jumpSound.mp3" id="3_hqtel"]
+[ext_resource type="AudioStream" uid="uid://c8b8lxet8t0ms" path="res://dashSound.mp3" id="4_sweqy"]
+[ext_resource type="AudioStream" uid="uid://ux0puiucmksq" path="res://eatingSound.mp3" id="5_sweqy"]
+[ext_resource type="FontFile" uid="uid://u6kbmhw5phh6" path="res://Poppins-Bold.ttf" id="6_2hs0m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7mycd"]
+size = Vector2(188.25, 189)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(95, 96.7631)
+scale = Vector2(9.400001, 9.374105)
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(93.875, 98.5)
+shape = SubResource("RectangleShape2D_7mycd")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(773, 60)
+zoom = Vector2(0.505, 0.505)
+position_smoothing_enabled = true
+
+[node name="dashtimer" type="Timer" parent="."]
+wait_time = 0.12
+one_shot = true
+
+[node name="jumpSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_hqtel")
+volume_db = 10.0
+
+[node name="dashSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_sweqy")
+volume_db = 10.0
+
+[node name="eatingSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_sweqy")
+volume_db = 10.0
+
+[node name="PowerText" type="Label" parent="."]
+offset_left = -304.0
+offset_top = -285.0
+offset_right = 510.5119
+offset_bottom = -8.0
+theme_override_colors/font_color = Color(0.81504714, 0, 0, 1)
+theme_override_fonts/font = ExtResource("6_2hs0m")
+theme_override_font_sizes/font_size = 60
+horizontal_alignment = 1
+
+[connection signal="timeout" from="dashtimer" to="." method="_on_dashtimer_timeout"]

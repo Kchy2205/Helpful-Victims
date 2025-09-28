@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://dkkayfooyaq4g"]
+
+[ext_resource type="Script" uid="uid://cds022htusv82" path="res://area_2d.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://ctdnxf55c5f6h" path="res://pixilart-drawing (9).png" id="2_epypp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(15.73481, 16.011063)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(482.00098, 104.00012)
+scale = Vector2(11.3125, 11.3125)
+script = ExtResource("1_0e48y")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D"]
+texture_filter = 1
+position = Vector2(1.4662743e-05, -5.2452087e-06)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("2_epypp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-8.392334e-05, -0.038679123)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
